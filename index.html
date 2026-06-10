@@ -1,36 +1,123 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>Interactive Quiz App</title>
-  <link rel="stylesheet" href="style.css" />
-</head>
-<body>
-  <div class="container">
-    <button id="theme-toggle" class="theme-btn">🌙 Dark Mode</button>
-    <h1>Quiz Time!</h1>
-    <div class="progress-bar-container">
-  <div class="progress-bar" id="progress-bar"></div>
-</div>
-    <div id="quiz-box">
-      <div id="progress">Question <span id="current">1</span> of <span id="total">1</span></div>
-      <div id="timer">Time Left: <span id="time">15</span>s</div>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DevQuiz - Interactive Tech Challenge</title>
+    <link rel="stylesheet" href="style.css" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <div class="app-container">
+      <div id="welcome-screen" class="screen active">
+        <div class="brand-header">
+          <div class="icon-pulse">🧠</div>
+          <h1>DevQuiz</h1>
+          <p class="subtitle">It's an Interactive Quiz Application.</p>
+        </div>
 
-      <div id="question">Loading...</div>
-      <div id="options"></div>
-      <div id="feedback" class="hidden"></div>
-      <div class="controls">
-        <button id="next-btn" disabled>Next</button>
+        <div class="glass-card rules-card">
+          <h3>📋 Mission Briefing</h3>
+          <ul>
+            <li>
+              <span>⏱️</span> <strong>Speed matters:</strong> 15 seconds per
+              question.
+            </li>
+            <li>
+              <span>🎯</span> <strong>Accuracy is key:</strong> Choose wisely,
+              no going back.
+            </li>
+            <li>
+              <span>🏆</span> <strong>High Score:</strong> Compete to beat your
+              personal best.
+            </li>
+          </ul>
+        </div>
+
+        <div class="input-group">
+          <label for="username">Enter Your Name (Optional)</label>
+          <input
+            type="text"
+            id="username"
+            placeholder="e.g. Jishan"
+            autocomplete="off"
+          />
+        </div>
+
+        <button id="start-btn" class="primary-btn">
+          Initialize Challenge 🚀
+        </button>
+      </div>
+
+      <div id="quiz-screen" class="screen">
+        <div class="quiz-header">
+          <div class="user-badge">👤 <span id="display-name">Player</span></div>
+          <div class="question-tracker">
+            Question <span id="current-q">1</span>/<span id="total-q">3</span>
+          </div>
+        </div>
+
+        <div class="progress-container">
+          <div id="progress-bar" class="progress-fill"></div>
+        </div>
+
+        <div class="timer-container">
+          <div id="timer-box" class="timer">
+            ⏱️ <span id="time-left">15</span>s
+          </div>
+        </div>
+
+        <div class="glass-card question-card">
+          <h2 id="question-text">Loading...</h2>
+          <div id="options-container" class="options-grid"></div>
+        </div>
+
+        <div class="quiz-footer">
+          <button
+            id="next-btn"
+            class="primary-btn hidden"
+            style="padding: 12px; font-size: 1rem"
+          >
+            Next Question ⏭️
+          </button>
+        </div>
+      </div>
+
+      <div id="result-screen" class="screen">
+          <div class="glass-card result-card">
+            <h2 id="greeting-text">Great job, Player!</h2>
+
+            <div class="score-circle">
+              <span id="final-score">0/15</span>
+            </div>
+
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-label">Accuracy</span>
+                <span id="accuracy-text" class="stat-value">0%</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Performance</span>
+                <span id="performance-text" class="stat-value">Beginner</span>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button id="share-btn" class="primary-btn">
+                📤 Share Result
+              </button>
+              <button id="retry-btn" class="secondary-btn">
+                🔄 Play Again
+              </button>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
-    <div id="result" class="hidden">
-  <h2>Quiz Completed</h2>
-  <p>Your Score: <span id="score"></span> / <span id="max"></span></p>
-  <p>High Score: <span id="high-score">0</span> / <span id="max-high">0</span></p>
-  <button id="retry-btn">Retry</button>
-  <button id="reset-highscore-btn">Reset High Score</button>
-</div>
-  <script src="script.js"></script>
-</body>
+
+    <script src="script.js"></script>
+  </body>
 </html>
