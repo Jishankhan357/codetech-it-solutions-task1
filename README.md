@@ -2,9 +2,7 @@
 
 A modern, high-performance interactive quiz application designed to test web development knowledge (HTML, CSS, JavaScript) under time pressure. Built with a focus on clean UI/UX, responsive design, and smooth DOM manipulation.
 
-### 🔗 [Click Here to View Live Demo](#)
-
-_(Note: Apne GitHub Pages ka link yahan paste karein upload karne ke baad)_
+### 🔗 [Click Here to View Live Demo](https://task-1-interactive-quiz-application.netlify.app/)
 
 ---
 
