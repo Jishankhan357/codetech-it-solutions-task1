@@ -11,15 +11,15 @@
     />
   </head>
   <body>
-    <div class="app-container">
-      <div id="welcome-screen" class="screen active">
-        <div class="brand-header">
+    <main class="app-container">
+      <section id="welcome-screen" class="screen active">
+        <header class="brand-header">
           <div class="icon-pulse">🧠</div>
           <h1>DevQuiz</h1>
-          <p class="subtitle">It's an Interactive Quiz Application.</p>
-        </div>
+          <p class="subtitle">Interactive Quiz Application</p>
+        </header>
 
-        <div class="glass-card rules-card">
+        <article class="glass-card rules-card">
           <h3>📋 Mission Briefing</h3>
           <ul>
             <li>
@@ -35,7 +35,7 @@
               personal best.
             </li>
           </ul>
-        </div>
+        </article>
 
         <div class="input-group">
           <label for="username">Enter Your Name (Optional)</label>
@@ -50,15 +50,15 @@
         <button id="start-btn" class="primary-btn">
           Initialize Challenge 🚀
         </button>
-      </div>
+      </section>
 
-      <div id="quiz-screen" class="screen">
-        <div class="quiz-header">
+      <section id="quiz-screen" class="screen">
+        <header class="quiz-header">
           <div class="user-badge">👤 <span id="display-name">Player</span></div>
           <div class="question-tracker">
-            Question <span id="current-q">1</span>/<span id="total-q">3</span>
+            Question <span id="current-q">1</span>/<span id="total-q">15</span>
           </div>
-        </div>
+        </header>
 
         <div class="progress-container">
           <div id="progress-bar" class="progress-fill"></div>
@@ -70,53 +70,44 @@
           </div>
         </div>
 
-        <div class="glass-card question-card">
+        <article class="glass-card question-card">
           <h2 id="question-text">Loading...</h2>
           <div id="options-container" class="options-grid"></div>
-        </div>
+        </article>
 
-        <div class="quiz-footer">
-          <button
-            id="next-btn"
-            class="primary-btn hidden"
-            style="padding: 12px; font-size: 1rem"
-          >
+        <footer class="quiz-footer">
+          <button id="next-btn" class="primary-btn hidden">
             Next Question ⏭️
           </button>
-        </div>
-      </div>
+        </footer>
+      </section>
 
-      <div id="result-screen" class="screen">
-          <div class="glass-card result-card">
-            <h2 id="greeting-text">Great job, Player!</h2>
+      <section id="result-screen" class="screen">
+        <article class="glass-card result-card">
+          <h2 id="greeting-text">Great job, Player!</h2>
 
-            <div class="score-circle">
-              <span id="final-score">0/15</span>
+          <div class="score-circle">
+            <span id="final-score">0/15</span>
+          </div>
+
+          <div class="stats-grid">
+            <div class="stat-box">
+              <span class="stat-label">Accuracy</span>
+              <span id="accuracy-text" class="stat-value">0%</span>
             </div>
-
-            <div class="stats-grid">
-              <div class="stat-box">
-                <span class="stat-label">Accuracy</span>
-                <span id="accuracy-text" class="stat-value">0%</span>
-              </div>
-              <div class="stat-box">
-                <span class="stat-label">Performance</span>
-                <span id="performance-text" class="stat-value">Beginner</span>
-              </div>
-            </div>
-
-            <div class="action-buttons">
-              <button id="share-btn" class="primary-btn">
-                📤 Share Result
-              </button>
-              <button id="retry-btn" class="secondary-btn">
-                🔄 Play Again
-              </button>
+            <div class="stat-box">
+              <span class="stat-label">Performance</span>
+              <span id="performance-text" class="stat-value">Beginner</span>
             </div>
           </div>
-        </div>
-      </div>
-    </div>
+
+          <div class="action-buttons">
+            <button id="share-btn" class="primary-btn">📤 Share Result</button>
+            <button id="retry-btn" class="secondary-btn">🔄 Play Again</button>
+          </div>
+        </article>
+      </section>
+    </main>
 
     <script src="script.js"></script>
   </body>

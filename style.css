@@ -23,6 +23,7 @@ body {
   align-items: center;
   min-height: 100vh;
   overflow: hidden;
+
   /* Subtle background glow effect */
   background-image: radial-gradient(
     circle at top right,
