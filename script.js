@@ -232,6 +232,8 @@ function handleAnswer(selectedIdx, btnElement) {
   clearInterval(timerInterval);
   totalTimeTaken += 15 - time;
 
+  const q = questions[currentQuestionIndex];
+
   const allOptions = document.querySelectorAll(".option-btn");
   allOptions.forEach((btn) => (btn.disabled = true));
 
