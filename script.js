@@ -307,8 +307,11 @@ retryBtn.addEventListener("click", () => {
 shareBtn.addEventListener("click", () => {
   const percentage = Math.round((score / questions.length) * 100);
 
-  // The text that will be copied
-  const shareText = `I just scored ${score}/${questions.length} (${percentage}%) on the DevQuiz Interactive Challenge! 🚀\n\nCan you beat my score? Check out my portfolio project!`;
+  // Automatically fetch the current live URL of your app
+  const appUrl = window.location.href;
+
+  // The updated text that will be copied, now including the clickable link
+  const shareText = `I just scored ${score}/${questions.length} (${percentage}%) on the DevQuiz Interactive Challenge! 🚀\n\nCan you beat my score? Play it here: ${appUrl}`;
 
   // Copy to clipboard
   navigator.clipboard
