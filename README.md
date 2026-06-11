@@ -22,11 +22,21 @@ A modern, high-performance interactive quiz application designed to test web dev
 
 ## 📸 Sneak Peek
 
-_(Add a screenshot of your quiz arena here later to make the repo look attractive)_
+### 1. Mission Briefing (Onboarding)
+
+![Welcome Screen](./assets/1.jpeg)
+
+### 2. Time-Attack Quiz Arena
+
+![Quiz Arena](./assets/2.jpeg)
+
+### 3. Analytics & Performance Leaderboard
+
+![Results & Leaderboard](./assets/3.jpeg)
 
 ## 🚀 How to Run Locally
 
 1. Clone the repository:
    ```bash
-   git clone [https://github.com/yourusername/DevQuiz.git](https://github.com/yourusername/DevQuiz.git)
+   git clone https://github.com/Jishankhan357/Task1-INTERACTIVE-QUIZ-APPLICATION.git
    ```
