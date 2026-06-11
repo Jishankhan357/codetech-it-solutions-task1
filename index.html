@@ -47,9 +47,7 @@
           />
         </div>
 
-        <button id="start-btn" class="primary-btn">
-          Initialize Challenge 🚀
-        </button>
+        <button id="start-btn" class="primary-btn">Initialize Challenge</button>
       </section>
 
       <section id="quiz-screen" class="screen">
@@ -77,35 +75,55 @@
 
         <footer class="quiz-footer">
           <button id="next-btn" class="primary-btn hidden">
-            Next Question ⏭️
+            Next Question
           </button>
         </footer>
       </section>
 
       <section id="result-screen" class="screen">
-        <article class="glass-card result-card">
-          <h2 id="greeting-text">Great job, Player!</h2>
+        <div class="results-layout">
+          <article class="glass-card result-card">
+            <h2 id="greeting-text">Great job, Player!</h2>
 
-          <div class="score-circle">
-            <span id="final-score">0/15</span>
-          </div>
-
-          <div class="stats-grid">
-            <div class="stat-box">
-              <span class="stat-label">Accuracy</span>
-              <span id="accuracy-text" class="stat-value">0%</span>
+            <div class="score-circle">
+              <span id="final-score">0/15</span>
             </div>
-            <div class="stat-box">
-              <span class="stat-label">Performance</span>
-              <span id="performance-text" class="stat-value">Beginner</span>
-            </div>
-          </div>
 
-          <div class="action-buttons">
-            <button id="share-btn" class="primary-btn">📤 Share Result</button>
-            <button id="retry-btn" class="secondary-btn">🔄 Play Again</button>
-          </div>
-        </article>
+            <div class="stats-grid">
+              <div class="stat-box">
+                <span class="stat-label">Accuracy</span>
+                <span id="accuracy-text" class="stat-value">0%</span>
+              </div>
+              <div class="stat-box">
+                <span class="stat-label">Performance</span>
+                <span id="performance-text" class="stat-value">Beginner</span>
+              </div>
+            </div>
+
+            <div class="action-buttons">
+              <button id="share-btn" class="primary-btn">Share Result</button>
+              <button id="retry-btn" class="secondary-btn">Play Again</button>
+            </div>
+          </article>
+
+          <aside class="glass-card leaderboard-card">
+            <h3>⏱️ Performance History</h3>
+            <p class="leaderboard-sub">Your previous attempts</p>
+
+            <div class="table-container">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Attempt</th>
+                    <th>Score</th>
+                    <th>Speed</th>
+                  </tr>
+                </thead>
+                <tbody id="leaderboard-body"></tbody>
+              </table>
+            </div>
+          </aside>
+        </div>
       </section>
     </main>
 

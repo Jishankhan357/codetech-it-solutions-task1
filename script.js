@@ -1,9 +1,10 @@
 // Application State
-let currentUsername = "Jishan";
+let currentUsername = localStorage.getItem("devQuizUsername") || "";
 let currentQuestionIndex = 0;
 let score = 0;
 let time = 15;
 let timerInterval = null;
+let totalTimeTaken = 0;
 
 // Question Pool
 const questions = [
@@ -135,13 +136,21 @@ const optionsContainer = document.getElementById("options-container");
 const nextBtn = document.getElementById("next-btn");
 const timerBox = document.getElementById("timer-box");
 const timeLeftEl = document.getElementById("time-left");
+const leaderboardBody = document.getElementById("leaderboard-body");
 
 // Initialize Setup
 totalQEl.textContent = questions.length;
+if (currentUsername) {
+  usernameInput.value = currentUsername;
+}
 
 startBtn.addEventListener("click", () => {
-  if (usernameInput.value.trim() !== "") {
-    currentUsername = usernameInput.value.trim();
+  const enteredName = usernameInput.value.trim();
+  if (enteredName !== "") {
+    currentUsername = enteredName;
+    localStorage.setItem("devQuizUsername", currentUsername);
+  } else {
+    currentUsername = "Player";
   }
   displayName.textContent = currentUsername;
 
@@ -163,10 +172,8 @@ function loadQuestion() {
 
   questionText.textContent = q.question;
   optionsContainer.innerHTML = "";
-
   nextBtn.classList.add("hidden");
 
-  // Dynamically set button text based on question position
   if (currentQuestionIndex === questions.length - 1) {
     nextBtn.textContent = "See Results";
   } else {
@@ -223,7 +230,7 @@ function startTimer() {
 // Answer Evaluation
 function handleAnswer(selectedIdx, btnElement) {
   clearInterval(timerInterval);
-  const q = questions[currentQuestionIndex];
+  totalTimeTaken += 15 - time;
 
   const allOptions = document.querySelectorAll(".option-btn");
   allOptions.forEach((btn) => (btn.disabled = true));
@@ -232,7 +239,6 @@ function handleAnswer(selectedIdx, btnElement) {
     btnElement.classList.add("correct");
     score++;
 
-    // Auto-advance for a seamless UX on correct answers
     setTimeout(() => {
       advanceQuestion();
     }, 1000);
@@ -240,12 +246,12 @@ function handleAnswer(selectedIdx, btnElement) {
     btnElement.classList.add("wrong");
     allOptions[q.correctIndex].classList.add("correct");
 
-    // Require manual interaction on wrong answers to review mistakes
     nextBtn.classList.remove("hidden");
   }
 }
 
 function autoFail() {
+  totalTimeTaken += 15;
   const q = questions[currentQuestionIndex];
   const allOptions = document.querySelectorAll(".option-btn");
   allOptions.forEach((btn) => (btn.disabled = true));
@@ -259,11 +265,12 @@ nextBtn.addEventListener("click", advanceQuestion);
 // Results & Analytics
 function showResults() {
   quizScreen.classList.remove("active");
+
   setTimeout(() => {
     resultScreen.classList.add("active");
 
+    // UI Updates
     const percentage = Math.round((score / questions.length) * 100);
-
     greetingText.textContent = `Great job, ${currentUsername}!`;
     finalScoreEl.textContent = `${score}/${questions.length}`;
     accuracyText.textContent = `${percentage}%`;
@@ -287,12 +294,41 @@ function showResults() {
 
     performanceText.textContent = message;
     scoreCircle.style.background = `conic-gradient(${circleColor} ${percentage}%, rgba(255,255,255,0.05) 0%)`;
+
+    // Leaderboard Logic
+    let history = JSON.parse(localStorage.getItem("devQuizHistory")) || [];
+
+    const currentAttempt = {
+      attemptNo: history.length + 1,
+      score: score,
+      total: questions.length,
+      time: totalTimeTaken,
+    };
+
+    history.push(currentAttempt);
+    localStorage.setItem("devQuizHistory", JSON.stringify(history));
+
+    leaderboardBody.innerHTML = "";
+    const reversedHistory = [...history].reverse();
+
+    reversedHistory.forEach((record, index) => {
+      const tr = document.createElement("tr");
+      if (index === 0) tr.className = "highlight-row";
+
+      tr.innerHTML = `
+        <td>#${record.attemptNo}</td>
+        <td>${record.score}/${record.total}</td>
+        <td>${record.time}s</td>
+      `;
+      leaderboardBody.appendChild(tr);
+    });
   }, 500);
 }
 
 retryBtn.addEventListener("click", () => {
   currentQuestionIndex = 0;
   score = 0;
+  totalTimeTaken = 0;
 
   resultScreen.classList.remove("active");
   setTimeout(() => {
@@ -305,7 +341,7 @@ shareBtn.addEventListener("click", () => {
   const percentage = Math.round((score / questions.length) * 100);
   const appUrl = window.location.href;
 
-  const shareText = `I just scored ${score}/${questions.length} (${percentage}%) on the DevQuiz Interactive Challenge! 🚀\n\nCan you beat my score? Play it here: ${appUrl}`;
+  const shareText = `I just scored ${score}/${questions.length} (${percentage}%) in ${totalTimeTaken}s on the DevQuiz Interactive Challenge! 🚀\n\nCan you beat my score? Play it here: ${appUrl}`;
 
   navigator.clipboard
     .writeText(shareText)
